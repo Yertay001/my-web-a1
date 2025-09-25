@@ -6,16 +6,13 @@ document.addEventListener("DOMContentLoaded", () => {
     try {
       const response = await fetch("http://localhost:5001/api/message");
 
-      // Check if the request was successful
       if (!response.ok) {
         throw new Error(`HTTP error! status: ${response.status}`);
       }
 
-      // Parse the JSON response
       const data = await response.json();
 
-      // Display the message from the backend
-      messageDiv.innerHTML = `Backend says: <strong>${data.message}</strong><br>Timestamp: ${data.timestamp}`;
+      messageDiv.innerHTML = `Backend: <strong>${data.message}</strong>`;
       console.log("Message from backend:", data.message);
     } catch (error) {
       console.error("Error fetching message:", error);
